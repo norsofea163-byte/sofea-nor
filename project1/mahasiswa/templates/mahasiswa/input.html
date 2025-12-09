@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Input Mahasiswa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div class="container py-5">
+  <h1 class="mb-4 text-primary"><i class="fas fa-graduation-cap me-2"></i>Form Input Mahasiswa</h1>
+
+  {% if pesan %}
+  <div class="alert alert-success">{{ pesan }}</div>
+  {% endif %}
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nama</label>
+            {{ form.nama }}
+            {{ form.nama.errors }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">NPM</label>
+            {{ form.npm }}
+            {{ form.npm.errors }}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">No HP</label>
+            {{ form.nohp }}
+            {{ form.nohp.errors }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Alamat</label>
+          {{ form.alamat }}
+          {{ form.alamat.errors }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Jurusan</label>
+          {{ form.jurusan }}
+          {{ form.jurusan.errors }}
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit"><i class="fas fa-paper-plane me-2"></i>Kirim</button>
+      </form>
+    </div>
+  </div>
+
+  <h4 class="mb-3">Daftar Mahasiswa</h4>
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NPM</th>
+              <th>Email</th>
+              <th>No HP</th>
+              <th>Alamat</th>
+              <th>Jurusan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for mhs in semua_mahasiswa %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ mhs.nama }}</td>
+              <td><span class="badge-npm">{{ mhs.npm }}</span></td>
+              <td>{{ mhs.email }}</td>
+              <td>{{ mhs.nohp }}</td>
+              <td>{{ mhs.alamat }}</td>
+              <td>{{ mhs.jurusan }}</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group">
+                  <a href="{% url 'mahasiswa:edit_mahasiswa' mhs.id %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ mhs.id }}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+
+                <!-- Delete Modal -->
+                <div class="modal fade" id="deleteModal{{ mhs.id }}" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Konfirmasi Hapus</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        Apakah anda yakin ingin menghapus mahasiswa <strong class="text-danger">{{ mhs.nama }}</strong>?
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <a href="{% url 'mahasiswa:delete_mahasiswa' mhs.id %}" class="btn btn-danger">Hapus</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8" class="text-center empty-state py-4">
+                <i class="fas fa-inbox fa-2x mb-2"></i><br/>Tidak ada data mahasiswa
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
